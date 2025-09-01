@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app93-multi-error-messages</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background: #f5f9ff;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 420px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #2a4d7d;
+    }
+
+    p.desc {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4a78c2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #365a99;
+    }
+
+    ul.errors {
+      margin-top: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #ffe8e8;
+      color: #a4161a;
+      border: 1px solid #e63946;
+      font-size: 14px;
+    }
+
+    .success {
+      margin-top: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #e6f9f0;
+      color: #2d6a4f;
+      border: 1px solid #95d5b2;
+      font-size: 14px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>app93-multi-error-messages ✨</h1>
+    <p class="desc">入力エラーが複数ある場合、すべてリストで表示します。</p>
+
+    <input id="nameInput" type="text" placeholder="名前を入力" />
+    <input id="ageInput" type="text" placeholder="年齢を入力 (数値)" />
+    <button id="btn">チェック</button>
+
+    <!-- エラー一覧 -->
+    <ul id="errorList" class="errors" style="display:none;"></ul>
+
+    <!-- 成功メッセージ -->
+    <div id="success" class="success" style="display:none;"></div>
+  </div>
+
+  <script>
+    // ==================================================
+    // app93-multi-error-messages / script.js
+    // 学習目的：
+    // 複数エラーをまとめてリスト表示する
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    const nameInputEl = document.getElementById('nameInput');
+    const ageInputEl = document.getElementById('ageInput');
+    const btnEl = document.getElementById('btn');
+    const errorListEl = document.getElementById('errorList');
+    const successEl = document.getElementById('success');
+
+    /*---- 関数定義（チェック処理） ---------------------------*/
+    const checkFunc = (checkNameValue, checkAgeValue) => {
+      // TODO: 配列 errors を作る
+      const errorArray = [];
+
+      // - 名前が空なら errors.push("⚠️ 名前を入力してください")
+      if (checkNameValue === '') {
+        errorArray.push("⚠️ 名前を入力してください");
+      }
+
+      // - 年齢が空なら errors.push("⚠️ 年齢を入力してください")
+      if (checkAgeValue === '') {
+        errorArray.push("⚠️ 年齢を入力してください");
+      }
+
+      // - 年齢が数値でなければ errors.push("⚠️ 年齢は数値で入力してください")
+      if (isNaN(Number(checkAgeValue))) {
+        errorArray.push("⚠️ 年齢は数値で入力してください");
+      }
+
+      // return errors
+      return errorArray;
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    const mainFunc = () => {
+      // 1. 入力値を取得
+      const nameInputValue = nameInputEl.value;
+      const ageInputValue = ageInputEl.value;
+
+      // 2. チェック関数を呼ぶ → 配列を受け取る
+      const errorValue = checkFunc(nameInputValue, ageInputValue);
+
+      // 表示の初期化
+      errorListEl.innerHTML = "";
+      errorListEl.style.display = "none";
+      successEl.innerHTML = "";
+      successEl.style.display = "none"
+
+      // 3. errors.length > 0 なら ul#errorList に li を追加
+      if (errorValue.length > 0) {
+        errorListEl.style.display = "block";
+        errorValue.forEach((messageValue) => {
+          const liItemValue = document.createElement('li');
+          liItemValue.textContent = messageValue;
+          errorListEl.appendChild(liItemValue);
+        });
+      } else {
+        // 4. OKなら successEl に「◯◯さんは△△歳です🌟」を表示
+        successEl.style.display = "block";
+        successEl.textContent = `👤 ${nameInputValue}さんは、${ageInputValue}歳です🌟`;
+      }
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンに mainFunc を登録
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
